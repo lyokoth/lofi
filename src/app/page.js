@@ -13,6 +13,8 @@ import Weather from 'src/components/Weather/Weather';
 import FooterPlayer from 'src/components/Player/FooterPlayer';
 import Draggable from 'react-draggable';
 import SpotifyWidget from 'src/components/SpotifyPlaylist/Spotify';
+import TaskManager from 'src/components/TaskList/TaskList';
+import SpotifyPlayer from 'src/components/Player/SpotifyPlayer';
 
 function Page() {
 
@@ -26,15 +28,14 @@ function Page() {
           <Nav />
           <div className="leftSide">
             <Weather />
-          <SpotifyWidget />
+        
         </div>
         <div className="main">
           <Timer />
+          <TaskManager />
+          <SpotifyPlayer />
         </div>
-        <div className="rightSide">
-          <SpotifyWidget />
-
-        </div>
+        
         </>
     );
 }
