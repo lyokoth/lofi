@@ -15,6 +15,7 @@ import Draggable from 'react-draggable';
 import SpotifyWidget from 'src/components/SpotifyPlaylist/Spotify';
 import TaskManager from 'src/components/TaskList/TaskList';
 import SpotifyPlayer from 'src/components/Player/SpotifyPlayer';
+import { ChatInterface } from 'src/components/ChatBot/ui/Interface';
 
 function Page() {
 
@@ -32,8 +33,7 @@ function Page() {
         </div>
         <div className="main">
           <Timer />
-          <TaskManager />
-          <SpotifyPlayer />
+          <ChatInterface />
         </div>
         
         </>
