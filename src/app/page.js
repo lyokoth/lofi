@@ -16,6 +16,8 @@ import SpotifyWidget from 'src/components/SpotifyPlaylist/Spotify';
 import TaskManager from 'src/components/TaskList/TaskList';
 import SpotifyPlayer from 'src/components/Player/SpotifyPlayer';
 import { ChatInterface } from 'src/components/ChatBot/ui/Interface';
+import { Toaster } from 'src/components/ChatBot/ui/toaster';
+import { Visualizer } from 'src/components/Player/components/ui/Visualizer';
 
 function Page() {
 
@@ -26,15 +28,9 @@ function Page() {
 
     return (
         <>
-          <Nav />
-          <div className="leftSide">
-            <Weather />
-        
-        </div>
-        <div className="main">
-          <Timer />
-          <ChatInterface />
-        </div>
+        <Nav />
+        <Visualizer />
+       
         
         </>
     );

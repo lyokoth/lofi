@@ -3,6 +3,8 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v13-appRouter';
 import "./globals.css";
 import { ReduxProvider } from "react-redux";
 import { ThemeProvider } from "next-themes";
+import { Providers } from "./providers";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -16,9 +18,10 @@ export const metadata = {
       <body className={inter.className}>
         <AppRouterCacheProvider>
           <ThemeProvider>
+            <Providers>
+              {children}
 
-          {children}
-
+            </Providers>
           </ThemeProvider>
           </AppRouterCacheProvider>
           
