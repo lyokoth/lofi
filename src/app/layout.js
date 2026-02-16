@@ -4,6 +4,8 @@ import "./globals.css";
 import { ReduxProvider } from "react-redux";
 import { ThemeProvider } from "next-themes";
 import { Providers } from "./providers";
+import { ToastProvider } from "@radix-ui/react-toast";
+import { TooltipProvider } from 'src/components/Player/components/ui/tooltip';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,6 +18,8 @@ export const metadata = {
   return (
     <html lang="en">
       <body className={inter.className}>
+        <TooltipProvider>
+        <ToastProvider>
         <AppRouterCacheProvider>
           <ThemeProvider>
             <Providers>
@@ -24,6 +28,8 @@ export const metadata = {
             </Providers>
           </ThemeProvider>
           </AppRouterCacheProvider>
+          </ToastProvider>
+          </TooltipProvider>
           
           </body>
     </html>
