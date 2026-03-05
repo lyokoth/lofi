@@ -17,7 +17,7 @@ function SelectTheme() {
                 value={theme}
                 className={cn(s.root)}
                 onValueChange={(e) => setTheme(e)}
-                style={{'border': '2px solid #000'}}
+                style={{'border': '2px solid var(--accent-primary)'}}
            
             >
                 <RadioItem value="default"></RadioItem>

@@ -11,16 +11,16 @@
     --selection: var(--cyan);
     --text-base: #111;
     --text-primary: #111;
-    --text-secondary: #6b755a;
+    --text-secondary: #1a1a1a;
     --background-image: url('/9afe0493484903.5e66500f8dea4.gif')
   }
 
   [data-theme='dark'] {
-    --background-primary: #787a73;
-    --background-secondary: #787a73;
+    --background-primary: #1a1a1a;
+    --background-secondary: #1a1a1a;
     --accent-primary: #ffffff; 
     --accent-secondary: #111;
-    --selection: var(--cyan);
+    --selection: var(--background-primary);
     --text-base: #ffffff;
     --text-primary: #ffffff;
     --text-secondary: #ffffff;
@@ -44,9 +44,9 @@
     --accent-primary: #f5e1e1;
     --accent-secondary: #f5e1e1;
     --selection: var(--accent-primary);
-    --text-base: #000000;
-    --text-primary: #000000;
-    --text-secondary: #000000;
+    --text-base: #ffffff;
+    --text-primary: #ffffff;
+    --text-secondary: #ffffff;
     --background-image: url('/original-e90cfcc6439fa0fe1dd18df11df7c414.gif')
   }
 
@@ -99,9 +99,9 @@
     --accent-primary: #c29bca;
     --accent-secondary: #c29bca;
     --selection: #c29bca;
-    --text-base: #000000;
-    --text-primary: #000000;
-    --text-secondary: #000000;
+    --text-base: #333333;
+    --text-primary: #333333;
+    --text-secondary: #333333;
     --background-image: url('/9afe0493484903.5e66500f8dea4.gif')
     
     

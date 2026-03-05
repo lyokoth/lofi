@@ -9,7 +9,7 @@ import MoodSelection from './MoodSelection';
 import { PixelCard} from './components/ui/PixelCard';
 import {Visualizer} from './components/ui/Visualizer';
 import { PixelButton } from './components/ui/PixelButton';
-import { loFi, hipHop, afrobeats, rnb } from 'src/data/songData'; // Import your song data as needed
+import { playlists } from 'src/data/songData';
 import {
   Play,
   Pause,
@@ -23,6 +23,7 @@ import {
   Radio,
   Music,
 } from "lucide-react";
+import Image from 'next/image';
 
 const Widget = styled('div')(({ theme }) => ({
   padding: 16,
@@ -49,16 +50,16 @@ const TinyText = styled(Typography)({
 
 export default function MusicSlider() {
   const theme = useTheme();
-  const [mood, setMood] = useState('lofi');
+  const [mood, setMood] = useState('loFi');
   const [volume, setVolume] = useState(0.5);
   const [flipped, setFlipped] = useState(false);
   const [minimized, setMinimized] = useState(false);
-  const [selectedMood, setSelectedMood] = useState('lofi');
-  const currentPlaylist = loFi; 
+ const songs = playlists[mood] || [];
+  const [currentSongIndex, setCurrentSongIndex] = useState(0);
+
+
   const [isLoading, setIsLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentSongIndex, setCurrentSongIndex] = useState(0);
-  const [songs, setSongs] = useState(currentPlaylist);
   const [isMuted, setIsMuted] = useState(false);
   const [mode, setMode] = useState("full");
   const [side, setSide] = useState("front");
@@ -117,7 +118,7 @@ export default function MusicSlider() {
             NO SIGNAL
           </h2>
           <p className="font-retro text-lg mb-6">No tapes found for mood: {mood}</p>
-          <PixelButton onClick={() => setMood("lofi")} data-testid="button-return-base">
+          <PixelButton onClick={() => setMood("loFi")} data-testid="button-return-base">
             RETURN TO BASE
           </PixelButton>
         </PixelCard>
@@ -187,18 +188,14 @@ export default function MusicSlider() {
                     </div>
                   </div>
 
-                  <div className="bg-black border-4 border-white/10 p-4 mb-6 relative overflow-hidden rounded-sm">
+                  <div className="var(--background-primary) border-4 border-white/10 p-4 mb-6 relative overflow-hidden rounded-sm">
                     <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-white/10 to-transparent pointer-events-none z-10" />
 
                     <div className="relative z-0 h-48 flex items-center justify-center bg-zinc-900 mb-4">
                       <div className="hidden">
                         <ReactPlayer
                           ref={playerRef}
-                          url={
-                            currentSong
-                              ? `https://www.youtube.com/watch?v=${currentSong.youtubeId}`
-                              : ""
-                          }
+                          url={currentSong?.src || null}
                           playing={isPlaying}
                           volume={isMuted ? 0 : volume}
                           onProgress={handleProgress}
@@ -206,22 +203,24 @@ export default function MusicSlider() {
                           onEnded={handleNext}
                           width="0"
                           height="0"
-                        />
+                              />
                       </div>
 
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         {currentSong?.coverUrl ? (
                           <div className="absolute inset-0 opacity-40 grayscale contrast-125">
-                            <img
+                            <Image
                               src={currentSong.coverUrl}
                               alt="Cover"
                               className="w-full h-full object-cover"
+                              width={400}
+                              height={400}
                             />
                           </div>
                         ) : null}
 
                         <div className="z-10 w-full px-8">
-                          <Visualizer isPlaying={isPlaying} color="var(--primary)" />
+                          <Visualizer isPlaying={isPlaying} color="var(--background-primary)" />
                         </div>
                       </div>
                     </div>
@@ -230,13 +229,13 @@ export default function MusicSlider() {
                       className="font-retro text-xl text-center text-secondary tracking-widest uppercase truncate pixel-text-shadow"
                       data-testid="text-song-title"
                     >
-                      {currentSong ? currentSong.title : "INSERT TAPE"}
+                      {currentSong?.name ?? "INSERT TAPE"}
                     </div>
                     <div
-                      className="font-pixel text-[10px] text-center text-zinc-500 mt-1 uppercase"
+                      className="font-pixel text-[10px] text-center text-zinc-500 mt-1 uppercase var(--text-base) truncate pixel-text-shadow"
                       data-testid="text-song-artist"
                     >
-                      {currentSong ? currentSong.artist : "..."}
+                      {currentSong?.author ?? "NO ARTIST"}
                     </div>
                   </div>
 
@@ -272,9 +271,9 @@ export default function MusicSlider() {
                       data-testid="button-play-pause"
                     >
                       {isPlaying ? (
-                        <Pause fill="currentColor" />
+                        <Pause fill="var(--background-primary)" />
                       ) : (
-                        <Play fill="currentColor" />
+                        <Play fill="var(--background-primary)" />
                       )}
                     </PixelButton>
 
@@ -337,7 +336,7 @@ export default function MusicSlider() {
                   </div>
 
                   <div className="space-y-4">
-                    {["lofi", "hiphop", "afrobeats", "rnb"].map((m) => (
+                    {["loFi", "hipHop", "afrobeats", "rnb"].map((m) => (
                       <PixelButton
                         key={m}
                         variant={mood === m ? "primary" : "ghost"}
@@ -366,7 +365,7 @@ export default function MusicSlider() {
             </motion.div>
           </motion.div>
         ) : (
-          /* MINI PLAYER MODE */
+        
           <motion.div
             key="mini-player"
             initial={{ y: 50, opacity: 0 }}
@@ -387,10 +386,10 @@ export default function MusicSlider() {
                     className="font-pixel text-[10px] text-accent truncate"
                     data-testid="text-mini-title"
                   >
-                    {currentSong ? currentSong.title : "PAUSED"}
+                    {currentSong ? currentSong.name : "PAUSED"}
                   </span>
                   <span className="font-retro text-sm text-zinc-400 truncate">
-                    {currentSong ? currentSong.artist : "..."}
+                    {currentSong ? currentSong.author : "..."}
                   </span>
                 </div>
               </div>

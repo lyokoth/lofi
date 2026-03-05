@@ -12,13 +12,18 @@ import styles from '../../app/styles/nav.module.css';
 const Nav = () => {
     const [time, setTime] = useState(new Date().toLocaleTimeString());
     const date = new Date();
-    const day = date.toLocaleString('default', { weekday: 'long' , month: 'long', day: 'numeric' });
     const [dropdown, setDropdown] = useState(false);
+
+    const options = {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }
 
     useEffect(() => {
         setInterval(() => {
             const date = new Date()
-            setTime(date.toLocaleTimeString())
+            setTime(date.toLocaleDateString('default', { weekday: 'long' , month: 'long', day: 'numeric' }) + " " + date.toLocaleTimeString())
     }, 1000);
 }, []);
 
@@ -32,6 +37,8 @@ const Nav = () => {
         return `${hours24.toString().padStart(2, '0')}:${minutes}`; 
     }   
     
+    const formatDate = date.toLocaleDateString('default', options);
+
     const handleTimeSwitch = () => {
         if (time.includes('AM') || time.includes('PM')) {
             setTime(get24HourTime(time));
@@ -62,13 +69,11 @@ const Nav = () => {
                 </li>
                 <li>
                     <div className={styles.timer}>
-                        <span>{day}</span>
+                        <span>{formatDate}</span>
                         <br />
                         <span>{time}</span>
                         <br />
-                        <Button onClick={handleTimeSwitch} className={styles.time_btn}>
-                            {time.includes('AM') || time.includes('PM') ? 'Switch to 24h' : 'Switch to 12h'}
-                        </Button>
+                       
                     </div>
                 </li>
                 <li>

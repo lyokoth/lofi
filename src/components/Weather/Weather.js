@@ -90,6 +90,8 @@ function Weather() {
             src={`http://openweathermap.org/img/wn/${weatherData.weather[0].icon}.png`}
             style={{height: '50px'}}
             alt="weather icon"
+            width={50}
+            height={50}
             />
             </div>
             <div className={styles.weather}>

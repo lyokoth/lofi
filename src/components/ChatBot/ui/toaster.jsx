@@ -9,7 +9,7 @@ function Toaster() {
           fontFamily: "var(--font-pixel)",
           border: "2px solid black",
           borderRadius: "0px",
-          boxShadow: "4px 4px 0px 0px rgba(0, 0, 0, 0.2)",
+          boxShadow: "4px 4px 0px 0px var(--background-primary)",
         },
       }}
     />

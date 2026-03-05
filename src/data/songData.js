@@ -1,4 +1,6 @@
-export const loFi = [
+export const playlists = {
+    
+    loFi: [
     {
         id: 0,
         name: "Hoenn Dive Lo-Fi",
@@ -28,20 +30,20 @@ export const loFi = [
         author: "WYS, Lofi Girl",
         mood: "lofi",
         src: 'assets/snowman.mp3',
-    }
-];
+    },
+],
 
-export const jazz = [
+jazz: [   
     {
         id: 0,
         name: "Camping Night",
         artist: 'アトラスサウンドチーム',
         mood: "jazz",
         src: "assets/camping-night.mp3",
-    }
-]
+    },
+],
 
-export const hipHop = [
+ hipHop: [
     {
         id: 0,
         name: "Luv(sic)",
@@ -55,10 +57,10 @@ export const hipHop = [
         author: "Nujabes",
         mood: "hiphop",
         src: 'assets/luvsicfinale.mp3',
-    }
-];
+    },
+],
 
-export const afrobeats = [
+afrobeats: [
     {
         id: 0,
         name: "Ginger Me",
@@ -74,10 +76,10 @@ export const afrobeats = [
         name: "Africa",
         author: "Bristol Love & Shelly Stony",
         mood: "afrobeats",
-    }
-];
+    },
+],
 
-export const rnb = [
+rnb: [
     {
         id: 0,
         name: "Instagram",
@@ -94,4 +96,5 @@ export const rnb = [
         cover: '3.jpg',
 
     }
-];
+]
+};

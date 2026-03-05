@@ -30,7 +30,8 @@ function Page() {
 
     return (
         <>
-        <Nav />
+       <Nav />
+       <Weather />
         <MusicSlider />
        
         
