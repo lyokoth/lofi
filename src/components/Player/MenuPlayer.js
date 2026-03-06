@@ -6,6 +6,7 @@ import ReactPlayer from 'react-player';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '../../lib/utils';
 import MoodSelection from './MoodSelection';
+import { MiniVisualizer } from './components/ui/miniVisualizer';
 import { PixelCard} from './components/ui/PixelCard';
 import {Visualizer} from './components/ui/Visualizer';
 import { PixelButton } from './components/ui/PixelButton';
@@ -49,15 +50,10 @@ const TinyText = styled(Typography)({
 
 
 export default function MusicSlider() {
-  const theme = useTheme();
   const [mood, setMood] = useState('loFi');
   const [volume, setVolume] = useState(0.5);
-  const [flipped, setFlipped] = useState(false);
-  const [minimized, setMinimized] = useState(false);
- const songs = playlists[mood] || [];
+  const songs = playlists[mood] || [];
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
-
-
   const [isLoading, setIsLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -65,16 +61,7 @@ export default function MusicSlider() {
   const [side, setSide] = useState("front");
   const [playedSeconds, setPlayedSeconds] = useState(0);
   const [duration, setDuration] = useState(0);
- 
-
-  const handleMinimize = () => {
-    setMinimized(!minimized);
-  };
-
-
-
   const playerRef = useRef(null);
-
   const currentSong = songs[currentSongIndex];
 
   useEffect(() => {
@@ -336,7 +323,7 @@ export default function MusicSlider() {
                   </div>
 
                   <div className="space-y-4">
-                    {["loFi", "hipHop", "afrobeats", "rnb"].map((m) => (
+                    {["loFi", "hipHop", "jazz", "afrobeats", "rnb"].map((m) => (
                       <PixelButton
                         key={m}
                         variant={mood === m ? "primary" : "ghost"}
@@ -378,6 +365,7 @@ export default function MusicSlider() {
               className="bg-black py-3 px-4 flex items-center justify-between gap-4 shadow-[4px_4px_0px_0px_rgba(250,204,21,0.2)]"
             >
               <div className="flex items-center gap-4 flex-1 min-w-0">
+                <MiniVisualizer isPlaying={isPlaying} color="var(--background-primary)"  className="w-4 h-4" />
                 <div
                   className={`w-2 h-2 rounded-full ${isPlaying ? "bg-accent animate-pulse" : "bg-zinc-700"}`}
                 />
