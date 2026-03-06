@@ -24,6 +24,10 @@ const Timer = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [timeLeft, setTimeLeft] = useState(25 * 60); // total time in seconds
   const [totalTime, setTotalTime] = useState(25 * 60); // total time in seconds
+  const [mode, setMode] = useState('focus'); // focus, short break, long break, workday, lunch break
+  
+  const alarm = new Audio('assets/pokemon-heal.mp3');
+
 
   useEffect(() => {
     let timer;
@@ -32,6 +36,7 @@ const Timer = () => {
         if (timeLeft === 0) {
           clearInterval(timer);
           toast("Time's up!");
+          alarm.play();
           resetTimer();
         } else {
           setTimeLeft((prev) => prev - 1);
@@ -82,6 +87,9 @@ const Timer = () => {
         break;
         case 'test':
           newTime = 1 * 60;
+          break;
+        case '1sec test':
+          newTime = 1;
           break;
     }
     setTimeLeft(newTime);

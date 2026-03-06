@@ -33,7 +33,7 @@ function Page() {
        <Nav />
        <Weather />
         <MusicSlider />
-       
+       <Timer />
         
         </>
     );

@@ -9,10 +9,10 @@ export function PixelCard({ children, className, variant = "dark" }) {
   }[variant];
 
   const bgColor = {
-    primary: "bg-primary/10",
-    secondary: "bg-secondary/10",
-    accent: "bg-accent/10",
-    dark: "bg-black/80",
+    primary: "var(--background-primary)",
+    secondary: "var(--background-secondary)",
+    accent: "var(--background-accent)",
+    dark: "var(--background-dark)",
   }[variant];
 
   return (

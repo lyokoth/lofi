@@ -2,11 +2,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 20px 0;
+    margin: 25px 0;
   }
 
-  .timer-circle {
-    transform: rotate(-90deg);
+  .timer-circle circle {
+    transform: stroke-dashoffset 1s linear;
 
   }
 
@@ -14,8 +14,8 @@
     position: absolute;
     font-weight: bold;
     text-align: center;
-    font-size: 48px;
-    margin-bottom: 20px;
+    font-size: 35px;
+    margin-bottom: 15px;
   }
   
   .controls button {

@@ -37,9 +37,16 @@ jazz: [
     {
         id: 0,
         name: "Camping Night",
-        artist: 'アトラスサウンドチーム',
+        author: 'アトラスサウンドチーム',
         mood: "jazz",
         src: "assets/camping-night.mp3",
+    },
+    {
+        id: 1,
+        name: "No More What Ifs",
+        author: "Lyn Inaizumi",
+        mood: "jazz",
+        src: "assets/no-more-what-ifs.mp3",
     },
 ],
 
