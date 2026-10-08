@@ -126,10 +126,10 @@ const Timer = () => {
 
       <div className="dropdown-interval">
         <label htmlFor="interval-select">Select Interval:</label>
-        <select className="dropdown-icon" >
+        <select className="dropdown-icon" 
           id="interval-select"
           onChange={(e) => selectInterval(e.target.value)}
-          value={mode}
+          value={mode}>
           <option value="regular">Regular (25:00)</option>
           <option value="short">Short Break (5:00)</option>
           <option value="lunch break">Lunch Break (30:00)</option>
