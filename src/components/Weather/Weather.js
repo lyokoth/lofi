@@ -17,6 +17,7 @@ const WeatherWidget = styled('div')(({ theme }) => ({
     margin: 'auto',
     position: 'relative',
     zIndex: 1,
+    minHeight: 140, 
    
     backgroundColor:
          'var(--background-primary)',
@@ -66,61 +67,52 @@ function Weather() {
     }, []);
 
     const WeatherDetails = ({weatherData}) => {
-        if (!weatherData) return <div>Loading...</div>
+        if (!weatherData || !weatherData.weather || !weatherData.weather[0] ) return <div>Loading...</div>
         return (
-            <div style={{ height: "100px", width: "100px" }}>
-               {weatherData.weather[0].description}
+            <div style={{ height: "50px", width: "50px" }}>
+               <TinyText>{weatherData.weather[0].description}</TinyText>
             </div>
-        );
-    };
+        )
+    }
 
 
     const handleOpen = () => setOpen(!open);
 
     return (
-        <div className={styles.weatherCard}>    
-    {weatherData ? (
-        <WeatherWidget>
-            <span>
-                <div 
-                className={styles.location}
-                >
-                    <LocationOn
-                    style={{verticalAlign: 'middle', fontSize: '20px'}}
-                    />
-                    {weatherData.name}
-                    
-                </div>
-                
-     
-          <div className={styles.weatherDetails}>
+    <WeatherWidget className={styles.weatherCard}>
+      {weatherData ? (
+        <div className={styles.weatherCard_inner}>   
+            <div
+              className={styles.location}
+            
+            >
+              <IconButton
+                style={{ verticalAlign: "middle", fontSize: "20px" }}
+                icon="mdi:location"
+              />{" "}
+              {weatherData.name}
+            </div>
+           
+            <div className={styles.weatherDetails}>
             <img
-            src={`http://openweathermap.org/img/wn/${weatherData.weather[0].icon}.png`}
-            style={{height: '50px'}}
-            alt="weather icon"
-            width={50}
-            height={50}
+              src={`https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`}
+              style={{ height: "50px" }}
+              alt="weather icon"
             />
+             <div>{Math.round(weatherData.main.temp)} C</div>
+            <div style={{ fontSize: "16px", opacity: 0.8, textTransform: 'capitalize', marginTop: "4px" }}>
+              {weatherData.weather[0].description}
             </div>
-            <div className={styles.weather}>
-                {weatherData.weather[0].main}
             </div>
-            <div className={styles.temperature}>
-                {temperatureUnit === 'C' ? weatherData.weather[0].temperature : convertToF(weatherData.weather[0].temperature)}
-                
-            </div>
-          
-            </span>
-
-        </WeatherWidget>
-    ) : (
-        <TinyText>Loading...</TinyText>
-    )}
-
-</div>
-
-    );
-
+        </div>
+      ) : (
+        <TinyText>loading...</TinyText>
+      )}
+      {/* <Dialog open={open} onClose={()=>setOpen(false)}>
+          <WeatherDetails weatherData={weatherData}/>
+      </Dialog> */}
+    </WeatherWidget>
+  );
 }
 
 export default Weather;
