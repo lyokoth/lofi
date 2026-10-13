@@ -17,6 +17,7 @@ const WeatherWidget = styled('div')(({ theme }) => ({
     margin: 'auto',
     position: 'relative',
     zIndex: 1,
+   
     backgroundColor:
          'var(--background-primary)',
     backdropFilter: 'blur(40px)',
@@ -37,6 +38,7 @@ function Weather() {
     const theme = useTheme();
     const [location, setLocation] = useState(null);
     const [open, setOpen] = useState(false);
+    const [temperatureUnit, setTemperatureUnit] = useState('C'); // 'C' for Celsius, 'F' for Fahrenheit
 
     const getWeather = async (latitude, longitude) => {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=f0ccc6f6a70ebbfb8c22be550e5c0f76`);
@@ -54,19 +56,24 @@ function Weather() {
         return Math.round((kelvin - 273.15) * 9/5 + 32);
     }
 
+    const convertToC = (fahrenheit) => {
+        return Math.round((fahrenheit - 32) * 5/9);
+    }
+
 
     useEffect(() => {
         getLocation();
     }, []);
 
     const WeatherDetails = ({weatherData}) => {
-        if (!weatherData) return <div>Loading...</div>;
+        if (!weatherData) return <div>Loading...</div>
         return (
             <div style={{ height: "100px", width: "100px" }}>
                {weatherData.weather[0].description}
             </div>
         );
     };
+
 
     const handleOpen = () => setOpen(!open);
 
@@ -82,6 +89,7 @@ function Weather() {
                     style={{verticalAlign: 'middle', fontSize: '20px'}}
                     />
                     {weatherData.name}
+                    
                 </div>
                 
      
@@ -98,7 +106,7 @@ function Weather() {
                 {weatherData.weather[0].main}
             </div>
             <div className={styles.temperature}>
-                {weatherData.weather[0].temperature}
+                {temperatureUnit === 'C' ? weatherData.weather[0].temperature : convertToF(weatherData.weather[0].temperature)}
                 
             </div>
           
