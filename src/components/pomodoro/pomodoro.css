@@ -2,22 +2,30 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 25px 0;
+    margin: 15px 0;
   }
 
   .timer-circle circle {
-    transform: stroke-dashoffset 1s linear;
-
-  }
+  transition: stroke-dashoffset 0.1s linear;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
 
   .time-display {
     position: absolute;
     font-weight: bold;
     text-align: center;
-    font-size: 35px;
+    font-size: 25px;
     margin-bottom: 15px;
   }
   
+  .controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+
   .controls button {
     margin: 0 5px;
     padding: 10px 20px;
@@ -28,23 +36,46 @@
   }
   
   .controls button:first-of-type {
-    background-color: #4caf50;
-    color: white;
+    background-color: var(--background-primary);
+    color:  white;
   }
   
   .controls button:nth-of-type(2) {
-    background-color: #f0ad4e;
+    background-color: var(--background-primary);
     color: white;
   }
   
   .controls button:last-of-type {
-    background-color: #d9534f;
+    background-color: var(--background-primary);
     color: white;
   }
 
   .controls button:hover {
     transform: scale(1.0);
     outline: solid var(--background-primary)
+  }
+
+  .dropdown-interval {
+    background-color: var(--background-primary);
+    
+    margin: 15px 0;
+    padding: 10px;
+    font-size: 16px;
+    border: dot var(--background-primary);
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  #interval-select {
+    background-color: var(--background-primary);
+  
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 16px;
+    cursor: pointer;
+
   }
 
   .intervals button {

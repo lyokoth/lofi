@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { styled } from '@mui/material';
 import './pomodoro.css';
 import { toast } from 'react-toastify';
-import { LucideRefreshCcw, RefreshCcwDot } from 'lucide-react';
+import { LucideRefreshCcw, RefreshCcwDot, ArrowDownNarrowWide, ArrowUpNarrowWide } from 'lucide-react';
 
 const PomoodoroWidget = styled('div')(({ theme }) => ({
   padding: 16,
@@ -14,11 +14,12 @@ const PomoodoroWidget = styled('div')(({ theme }) => ({
   position: 'relative',
   zIndex: 1,
   backgroundColor:
-    theme.palette.mode === 'dark' ? 'var(--background-primary)' : 'rgba(255,255,255,0.4)',
+    theme.palette.mode === 'dark' ? 'rgba(176, 168, 168, 0.4)' : 'rgba(255,255,255,0.4)',
   backdropFilter: 'blur(40px)',
 }));
 
 const Timer = () => {
+  const [minimized, setMinimized] = useState(false);
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(25);
   const [seconds, setSeconds] = useState(0);
@@ -101,8 +102,43 @@ const Timer = () => {
     return (timeLeft / totalTime) * 100;
   };
 
+  const toggleMinimize = () => {
+    setMinimized(!minimized);
+  };
+
   return (
     <PomoodoroWidget>
+   
+      <button onClick={() => setMinimized(!minimized)} aria-label="Toggle Minimize">
+        {minimized ? (
+        <ArrowDownNarrowWide /> 
+        ) : ( 
+        <ArrowUpNarrowWide />
+        )}
+      </button>
+      {!minimized && (
+        <>
+        <ArrowDownNarrowWide />
+       
+
+        </>
+      )}
+
+      <div className="dropdown-interval">
+        <label htmlFor="interval-select">Select Interval:</label>
+        <select className="dropdown-icon"
+          id="interval-select"
+          onChange={(e) => selectInterval(e.target.value)}
+          value={mode}>
+          <option value="regular">Regular (25:00)</option>
+          <option value="short">Short Break (5:00)</option>
+          <option value="lunch break">Lunch Break (30:00)</option>
+          <option value="long">Long Break (60:00)</option>
+          <option value="workday">Workday (8:00)</option>
+          <option value="test">Test (1:00)</option>
+          <option value="1sec test">1 Second Test</option>
+        </select>
+      </div>
       <div className="circle-container">
         <svg width="200" height="200" className="timer-circle">
           <circle
@@ -140,12 +176,10 @@ const Timer = () => {
           <RefreshCcwDot />
         </button>
       </div>
-      <div className="intervals">
-        <button onClick={() => selectInterval('regular')}>Regular (25:00)</button>
-        <button onClick={() => selectInterval('short')}>Short Break (5:00)</button>
-         <button onClick={() => selectInterval('Lunch Break')}>Lunch Break(30:00)</button>
-        <button onClick={() => selectInterval('long')}>Long Break (60:00)</button>    
-      </div>
+    
+   
+      
+
     </PomoodoroWidget>
   );
 };

@@ -17,6 +17,8 @@ const WeatherWidget = styled('div')(({ theme }) => ({
     margin: 'auto',
     position: 'relative',
     zIndex: 1,
+    minHeight: 140, 
+   
     backgroundColor:
          'var(--background-primary)',
     backdropFilter: 'blur(40px)',
@@ -37,6 +39,7 @@ function Weather() {
     const theme = useTheme();
     const [location, setLocation] = useState(null);
     const [open, setOpen] = useState(false);
+    const [temperatureUnit, setTemperatureUnit] = useState('C'); // 'C' for Celsius, 'F' for Fahrenheit
 
     const getWeather = async (latitude, longitude) => {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=f0ccc6f6a70ebbfb8c22be550e5c0f76`);
@@ -54,65 +57,62 @@ function Weather() {
         return Math.round((kelvin - 273.15) * 9/5 + 32);
     }
 
+    const convertToC = (fahrenheit) => {
+        return Math.round((fahrenheit - 32) * 5/9);
+    }
+
 
     useEffect(() => {
         getLocation();
     }, []);
 
     const WeatherDetails = ({weatherData}) => {
-        if (!weatherData) return <div>Loading...</div>;
+        if (!weatherData || !weatherData.weather || !weatherData.weather[0] ) return <div>Loading...</div>
         return (
-            <div style={{ height: "100px", width: "100px" }}>
-               {weatherData.weather[0].description}
+            <div style={{ height: "50px", width: "50px" }}>
+               <TinyText>{weatherData.weather[0].description}</TinyText>
             </div>
-        );
-    };
+        )
+    }
+
 
     const handleOpen = () => setOpen(!open);
 
     return (
-        <div className={styles.weatherCard}>    
-    {weatherData ? (
-        <WeatherWidget>
-            <span>
-                <div 
-                className={styles.location}
-                >
-                    <LocationOn
-                    style={{verticalAlign: 'middle', fontSize: '20px'}}
-                    />
-                    {weatherData.name}
-                </div>
-                
-     
-          <div className={styles.weatherDetails}>
+    <WeatherWidget className={styles.weatherCard}>
+      {weatherData ? (
+        <div className={styles.weatherCard_inner}>   
+            <div
+              className={styles.location}
+            
+            >
+              <IconButton
+                style={{ verticalAlign: "middle", fontSize: "20px" }}
+                icon="mdi:location"
+              />{" "}
+              {weatherData.name}
+            </div>
+           
+            <div className={styles.weatherDetails}>
             <img
-            src={`http://openweathermap.org/img/wn/${weatherData.weather[0].icon}.png`}
-            style={{height: '50px'}}
-            alt="weather icon"
-            width={50}
-            height={50}
+              src={`https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`}
+              style={{ height: "50px" }}
+              alt="weather icon"
             />
+             <div>{Math.round(weatherData.main.temp)} C</div>
+            <div style={{ fontSize: "16px", opacity: 0.8, textTransform: 'capitalize', marginTop: "4px" }}>
+              {weatherData.weather[0].description}
             </div>
-            <div className={styles.weather}>
-                {weatherData.weather[0].main}
             </div>
-            <div className={styles.temperature}>
-                {weatherData.weather[0].temperature}
-                
-            </div>
-          
-            </span>
-
-        </WeatherWidget>
-    ) : (
-        <TinyText>Loading...</TinyText>
-    )}
-
-</div>
-
-    );
-
+        </div>
+      ) : (
+        <TinyText>loading...</TinyText>
+      )}
+      {/* <Dialog open={open} onClose={()=>setOpen(false)}>
+          <WeatherDetails weatherData={weatherData}/>
+      </Dialog> */}
+    </WeatherWidget>
+  );
 }
 
 export default Weather;
