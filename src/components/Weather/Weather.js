@@ -4,8 +4,7 @@ import { useState, useEffect } from "react";
 import { styled, useTheme } from '@mui/material/styles';
 import styles from './Weather.module.css';
 import { IconButton} from "@mui/material";
-import { CloseTwoTone, ExpandMoreTwoTone, LocationCity, LocationOn } from '@mui/icons-material';
-import Image from "next/image";
+import Draggable from "react-draggable";
 
 // Styled components for Weather Widget
 const WeatherWidget = styled('div')(({ theme }) => ({
@@ -61,7 +60,9 @@ function Weather() {
         return Math.round((fahrenheit - 32) * 5/9);
     }
 
+    
 
+   const nodeRef = React.useRef<HTMLDivElement>(null);
     useEffect(() => {
         getLocation();
     }, []);
@@ -78,7 +79,12 @@ function Weather() {
 
     const handleOpen = () => setOpen(!open);
 
+    const toF = (k) => Math.round((k - 273.15) * 9 / 5 + 32);
+
+  
+
     return (
+      <Draggable nodeRef={nodeRef}>
     <WeatherWidget className={styles.weatherCard}>
       {weatherData ? (
         <div className={styles.weatherCard_inner}>   
@@ -99,7 +105,7 @@ function Weather() {
               style={{ height: "50px" }}
               alt="weather icon"
             />
-             <div>{Math.round(weatherData.main.temp)} C</div>
+               <div>{toF(weatherData.main.temp)}°F</div>
             <div style={{ fontSize: "16px", opacity: 0.8, textTransform: 'capitalize', marginTop: "4px" }}>
               {weatherData.weather[0].description}
             </div>
@@ -112,6 +118,8 @@ function Weather() {
           <WeatherDetails weatherData={weatherData}/>
       </Dialog> */}
     </WeatherWidget>
+    </Draggable>
+   
   );
 }
 
