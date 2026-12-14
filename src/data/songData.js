@@ -48,6 +48,13 @@ jazz: [
         mood: "jazz",
         src: "assets/no-more-what-ifs.mp3",
     },
+    {
+        id: 2,
+        name: "Ideal and The Real",
+        author: "アトラスサウンドチーム",
+        mood: "jazz",
+        src: "assets/Ideal and the Real.mp3",
+    }
 ],
 
  hipHop: [

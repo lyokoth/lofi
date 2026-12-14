@@ -5,6 +5,7 @@
     top: 0;
     left: 0;
     width: 100%;
+    background-repeat: no-repeat;
     height: 100%;
     background-image: url('../../../public/9afe0493484903.5e66500f8dea4.gif') !important;
 }
